@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cây Thông Noel 🎄</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(to bottom, #0a0a2e, #1a1a4e);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: #ffd700;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #ffd700, 0 0 20px #ff8c00;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #ffd700, 0 0 20px #ff8c00; }
+            to { text-shadow: 0 0 20px #ffd700, 0 0 40px #ff8c00, 0 0 60px #ff4500; }
+        }
+
+        .tree-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .tree {
+            color: #228b22;
+            font-size: 18px;
+            line-height: 1.4;
+            text-align: center;
+            white-space: pre;
+            text-shadow: 0 0 5px #00ff00;
+        }
+
+        .star {
+            color: #ffd700;
+            font-size: 28px;
+            animation: twinkle 1s ease-in-out infinite alternate;
+            text-shadow: 0 0 15px #ffd700, 0 0 30px #ff8c00;
+        }
+
+        @keyframes twinkle {
+            from { opacity: 0.7; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1.1); }
+        }
+
+        .ornament-red { color: #ff0000; text-shadow: 0 0 8px #ff0000; }
+        .ornament-blue { color: #00bfff; text-shadow: 0 0 8px #00bfff; }
+        .ornament-yellow { color: #ffd700; text-shadow: 0 0 8px #ffd700; }
+        .ornament-pink { color: #ff69b4; text-shadow: 0 0 8px #ff69b4; }
+        .ornament-white { color: #ffffff; text-shadow: 0 0 8px #ffffff; }
+
+        .trunk {
+            color: #8b4513;
+            font-size: 18px;
+            text-align: center;
+            white-space: pre;
+        }
+
+        .snow {
+            position: fixed;
+            top: -10px;
+            color: white;
+            font-size: 14px;
+            animation: fall linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+            }
+        }
+
+        .message {
+            color: #fff;
+            font-size: 1.2rem;
+            margin-top: 30px;
+            text-align: center;
+            animation: fadeIn 3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .lights {
+            animation: blink 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes blink {
+            0% { opacity: 0.4; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+
+        .gifts {
+            display: flex;
+            gap: 15px;
+            margin-top: 5px;
+        }
+
+        .gift {
+            font-size: 24px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .gift:nth-child(2) { animation-delay: 0.3s; }
+        .gift:nth-child(3) { animation-delay: 0.6s; }
+        .gift:nth-child(4) { animation-delay: 0.9s; }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+    </style>
+</head>
+<body>
+    <h1>&#127876; Merry Christmas &#127876;</h1>
+
+    <div class="tree-container">
+        <div id="tree"></div>
+        <div class="gifts">
+            <span class="gift">&#127873;</span>
+            <span class="gift">&#127873;</span>
+            <span class="gift">&#127873;</span>
+            <span class="gift">&#127873;</span>
+        </div>
+    </div>
+
+    <div class="message">
+        &#10052; Ch&uacute;c Gi&aacute;ng Sinh An L&agrave;nh v&agrave; H&#7841;nh Ph&uacute;c! &#10052;
+    </div>
+
+    <script>
+        const ornaments = ['●', '◆', '★', '✦'];
+        const ornamentClasses = [
+            'ornament-red', 'ornament-blue',
+            'ornament-yellow', 'ornament-pink', 'ornament-white'
+        ];
+
+        function getRandomOrnament() {
+            const cls = ornamentClasses[Math.floor(Math.random() * ornamentClasses.length)];
+            const char = ornaments[Math.floor(Math.random() * ornaments.length)];
+            return `<span class="${cls} lights">${char}</span>`;
+        }
+
+        function buildTree() {
+            const layers = 12;
+            let html = '';
+
+            // Star on top
+            html += `<div class="star">★</div>\n`;
+
+            // Tree layers
+            for (let i = 0; i < layers; i++) {
+                const width = 3 + i * 2;
+                let row = '';
+
+                for (let j = 0; j < width; j++) {
+                    if (Math.random() < 0.25 && j > 0 && j < width - 1) {
+                        row += getRandomOrnament();
+                    } else {
+                        row += `<span style="color: #228b22; text-shadow: 0 0 3px #00ff00;">*</span>`;
+                    }
+                }
+
+                const padding = ' '.repeat(layers - i);
+                html += `<div class="tree">${padding}${row}</div>`;
+            }
+
+            // Trunk
+            for (let i = 0; i < 3; i++) {
+                const padding = ' '.repeat(layers - 2);
+                html += `<div class="trunk">${padding}|||||</div>`;
+            }
+
+            // Base
+            const basePad = ' '.repeat(layers - 5);
+            html += `<div class="trunk">${basePad}===========</div>`;
+
+            document.getElementById('tree').innerHTML = html;
+        }
+
+        // Create snowflakes
+        function createSnow() {
+            const snowflakes = ['❄', '❅', '❆', '•'];
+            for (let i = 0; i < 50; i++) {
+                const snow = document.createElement('div');
+                snow.className = 'snow';
+                snow.textContent = snowflakes[Math.floor(Math.random() * snowflakes.length)];
+                snow.style.left = Math.random() * 100 + 'vw';
+                snow.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                snow.style.animationDelay = Math.random() * 10 + 's';
+                snow.style.fontSize = (Math.random() * 10 + 10) + 'px';
+                document.body.appendChild(snow);
+            }
+        }
+
+        buildTree();
+        createSnow();
+
+        // Rebuild tree every 3 seconds for twinkling ornament effect
+        setInterval(buildTree, 3000);
+    </script>
+</body>
+</html>
